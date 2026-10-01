@@ -22,33 +22,15 @@ The primary (and generally only) method of communicating runtime status is a con
 <sub>Not to the detriment of Serilog. Serilog is really great and anyone should keep on using it for anything serious. But if you want this logger in your own project, check out the ttlog repo. It is controversially, entirely incompatible with dependency injection.</sub>
 
 Note in particular, the logger groups log lines by reporting their shared time (and date) prior to outputting the log line itself, and used a fixed-width log level code. This is to maximize horizontal space and aid in legibility and visual grouping. The log levels are as follows;
+* Tech (Blue) - Low level stuff uninteresting to anyone except when things go very wrong. Roughly equivalent to Serilog's Debug
+* Info (Magenta) - Still uninteresting; nothing positive, nothing negative, just observations.
+* Cool (Green) - Good news level! Has no common equivalent, but will mark messages you're likely waiting for to do the next thing. It happens when long running jobs finish, or crucial services come alive.
+* Warn (Yellow) - You and/or the user is doing something that's not quite right; not a disaster by definition but uh, be warned.
+* Oops (Gold) - Doodads runtime itself has gone and done a mishap of its own or my creation and recovered; not your fault, not a big disaster by definition
+* Fail (Red) - We stopped doing something and it was for a bad reason, but the app didn't die; look for Warns or Oopses
+* Stop (Maroon) - The app stopped. This may be because we just told it to, but it may also be because something so bad happened the runtime decided to pack up and go home.
 
-```lang=csharp
-    public enum LogLevel : byte
-    {
-        // Low level stuff uninteresting to anyone except when things go very wrong - 
-        // roughly equivalent to Serilog's Debug
-        Tech = ConsoleColor.Blue,
-        // Still uninteresting; nothing positive, nothing negative, just observations.
-        Info = ConsoleColor.Magenta,
-        // Good news level! Has no common equivalent, but will mark messages you're likely
-        // waiting for to do the next thing
-        Cool = ConsoleColor.Green,
-        // You and/or the user is doing something that's not quite right; not a disaster by definition.
-        Warn = ConsoleColor.Yellow,
-        // Doodads runtime itself has gone and done a mishap of its own creation and recovered; 
-        // not your fault, not a big disaster by definition
-        Oops = ConsoleColor.DarkYellow,
-        // We stopped doing something and it was for a bad reason, but the app didn't die; 
-        // look for Warns or Oopses
-        Fail = ConsoleColor.Red,
-        // The app stopped. This may be because we just told it to, but it may also be because
-        // something so bad happened the runtime decided to pack up and go home.
-        Stop = ConsoleColor.DarkRed,
-    }
-```
-
-Now we know how to read the log levels, let's see what it's saying;
+Now we know how to read the log levels, let's see what it's saying on our standard output;
 ```
   Info ├ Logger into [file=/home/user/.config/ziewaar-doodads/log/261001 201829-rob-PID1234.log.html] has started
   Tech ├ Before starting logger, zipped old [log=261001 192646-user-PID1234.log.html] into [zip=2610.log.zip]
