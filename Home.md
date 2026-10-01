@@ -12,7 +12,7 @@ A guided tour follows in the links below.
 guided tours
 ------------
 
-1. setting up the runtime
+1. [setting up the runtime](step1runtime)
 2. hello world
 3. hello world with validation
 4. hello world with validation and persistence 
