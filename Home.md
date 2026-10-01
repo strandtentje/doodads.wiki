@@ -8,3 +8,12 @@ Web applications built with doodads do not default to exposing the filesystem, i
 Keeping in mind then, if you're familiar with ie. LAMP stacks, you may run into things that feel a bit unusual. You may be more at home having dabbled with Flask, but even then the reduction in redundancies and abstractions, while staying very terse, may startle a bit too.
 
 A guided tour follows in the links below.
+
+guided tours
+------------
+
+1. setting up the runtime
+2. hello world
+3. hello world with validation
+4. hello world with validation and persistence 
+5. structuring stuff
