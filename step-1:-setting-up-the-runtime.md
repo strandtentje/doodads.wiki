@@ -3,7 +3,7 @@ setting up the runtime
 downloading, installing, prerequisites 
 --------------------------------------
 
-You may acquire a runtime suitable for your machine [on the releases page](https://github.com/strandtentje/doodads/releases) - note that at the time of writing this, there's only a current build for amd64. Reach out if you'd like a build for something else or need help compiling. It should be as simple as using the .net core SDK to build the Release configuration of the solution file. 
+You may acquire a runtime suitable for your machine [on the releases page](https://github.com/strandtentje/doodads/releases) - note that at the time of writing this, there's only a current build for linux amd64. Reach out if you'd like a build for something else or need help compiling. It should be "as simple as" using the .net core SDK to build the Release configuration of the solution file. 
 
 For using doodads, it is necessary to have the .net core runtime [which microsoft provides here](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) - it's also likely it's already available in your distributions package manager; .net is an open source thing these days. But yeah, you'll have a runtime running on a runtime. I guess, just DOJAI (don't overthink just accept it)
 
