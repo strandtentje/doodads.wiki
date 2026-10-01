@@ -17,7 +17,9 @@ Starting the runtime is as simple as executing the only file in the archive with
 interpreting the output and logs
 --------------------------------
 
-The primary (and generally only) method of communicating runtime status is a console printout of the logger. The logger may feel a bit boutique because it is; it's a custom piece designed after I got a bit annoyed by the enterprisiness and unfriendly output of Serilog - Though, Serilog is still great and keep on using it for anything serious. 
+The primary (and generally only) method of communicating runtime status is a console printout of the logger. The logger may feel a bit boutique because it is; it's a custom piece designed after I got a bit annoyed by the enterprisiness and unfriendly output of Serilog. I wanted things to work a bit differently and be visually less overwhelming and this is my pet project so I can just do that.
+
+<sub>Not to the detriment of Serilog. Serilog is really great and anyone should keep on using it for anything serious. But if you want this logger in your own project, check out the ttlog repo. It is controversially, entirely incompatible with dependency injection.</sub>
 
 Note in particular, the logger groups log lines by reporting their shared time (and date) prior to outputting the log line itself, and used a fixed-width log level code. This is to maximize horizontal space and aid in legibility and visual grouping. The log levels are as follows;
 
