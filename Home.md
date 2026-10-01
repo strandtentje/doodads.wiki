@@ -13,7 +13,8 @@ guided tours
 ------------
 
 1. [setting up the runtime](step1runtime)
-2. [hello world](step-2:-hellorld)
+2. [hello world](step2hellorld)
+3. hello world but almost useful
 3. hello world with validation
 4. hello world with validation and persistence 
 5. structuring stuff
